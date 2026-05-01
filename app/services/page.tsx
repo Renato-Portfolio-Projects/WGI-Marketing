@@ -1,152 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import ServicesMap from "@/components/ServicesMap";
 
 export const metadata: Metadata = {
   title: "Services We Offer — WGI Marketing",
   description:
     "Meta Ads Manager onboarding, Business Manager setup, Facebook and Instagram page creation, campaign creation, and optimization for Ottawa businesses.",
 };
-
-const services: {
-  title: string;
-  description: string;
-  free?: boolean;
-  icon: ReactNode;
-}[] = [
-  {
-    title: "Meta Ads Manager Onboarding",
-    description:
-      "Full ad account setup, pixel installation, campaign structure, and your first campaign built and launched.",
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="w-full h-full"
-        aria-hidden="true"
-      >
-        <path d="M3 3v18h18" />
-        <path d="M7 16V11" />
-        <path d="M11 16V8" />
-        <path d="M15 16V5" />
-        <path d="M19 16V10" />
-      </svg>
-    ),
-  },
-  {
-    title: "Meta Business Manager Onboarding",
-    description:
-      "Business Manager creation, page and ad account linking, permissions setup, and security applied from day one.",
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="w-full h-full"
-        aria-hidden="true"
-      >
-        <rect x="9" y="2" width="6" height="4" rx="1" />
-        <rect x="2" y="17" width="6" height="4" rx="1" />
-        <rect x="16" y="17" width="6" height="4" rx="1" />
-        <path d="M12 6v5" />
-        <path d="M12 11H5v6" />
-        <path d="M12 11h7v6" />
-      </svg>
-    ),
-  },
-  {
-    title: "Page & Asset Setup",
-    description:
-      "Facebook Business Page and Instagram account created, optimized, and linked to your Business Manager.",
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="w-full h-full"
-        aria-hidden="true"
-      >
-        <rect x="6" y="2" width="12" height="20" rx="2" />
-        <circle cx="12" cy="9" r="2.5" />
-        <path d="M8.5 15h7" />
-        <path d="M8.5 18.5h4.5" />
-      </svg>
-    ),
-  },
-  {
-    title: "Ad & Campaign Creation",
-    description:
-      "Audience targeting, ad copy guidance, creative planning, and a fully built launch-ready campaign.",
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="w-full h-full"
-        aria-hidden="true"
-      >
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-      </svg>
-    ),
-  },
-  {
-    title: "Campaign Optimization",
-    description:
-      "Ongoing monitoring, budget adjustments, audience refinement, and ad iteration to keep results improving.",
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="w-full h-full"
-        aria-hidden="true"
-      >
-        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-        <polyline points="16 7 22 7 22 13" />
-      </svg>
-    ),
-  },
-  {
-    title: "Free Meta Business Audit",
-    description:
-      "Honest review of your Business Manager, pages, and ad accounts — identify issues and get clear recommendations.",
-    free: true,
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="w-full h-full"
-        aria-hidden="true"
-      >
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.35-4.35" />
-        <path d="m8.5 11 2 2 3.5-3" />
-      </svg>
-    ),
-  },
-];
 
 export default function ServicesPage() {
   return (
@@ -170,7 +30,10 @@ export default function ServicesPage() {
 
           {/* Always-included callout */}
           <div className="bg-brand-light rounded-xl px-6 py-5 border-l-4 border-brand-mid flex gap-4 items-start">
-            <span className="text-brand-mid font-black text-lg leading-none flex-shrink-0 mt-0.5" aria-hidden="true">
+            <span
+              className="text-brand-mid font-black text-lg leading-none flex-shrink-0 mt-0.5"
+              aria-hidden="true"
+            >
               ✦
             </span>
             <div>
@@ -186,38 +49,8 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          {/* Services grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {services.map(({ title, description, free, icon }) => (
-              <div
-                key={title}
-                className={`flex flex-col items-center text-center gap-5 rounded-xl px-6 py-8 border shadow-sm
-                  transition-transform duration-200 hover:-translate-y-2
-                  ${
-                    free
-                      ? "bg-brand-light border-brand-mid hover:shadow-md"
-                      : "bg-white border-gray-100 hover:bg-brand-light hover:border-brand-mid hover:shadow-md"
-                  }`}
-              >
-                <div className="w-12 h-12 text-brand-mid flex-shrink-0">
-                  {icon}
-                </div>
-                <div className="flex flex-col items-center gap-2">
-                  {free && (
-                    <span className="text-xs font-semibold bg-brand-mid text-white px-2.5 py-0.5 rounded-full">
-                      Free
-                    </span>
-                  )}
-                  <h2 className="font-bold text-brand-deep text-base leading-snug">
-                    {title}
-                  </h2>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          {/* Isometric services map (desktop) / card list (mobile) */}
+          <ServicesMap />
         </div>
       </section>
 
