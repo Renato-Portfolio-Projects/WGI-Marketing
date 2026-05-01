@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-deep: #0A2540;
+  --color-brand-mid: #1F4E79;
+  --color-brand-light: #E6F0FA;
+  --font-sans: var(--font-inter);
+  --font-script: var(--font-dancing);
+}
+
+body {
+  background: #ffffff;
+  color: #1a1a2e;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.65s ease both;
+}
+
+.fade-in-up-delay-1 {
+  animation: fadeInUp 0.65s 0.1s ease both;
+}
+
+.fade-in-up-delay-2 {
+  animation: fadeInUp 0.65s 0.22s ease both;
+}
+
+.fade-in-up-delay-3 {
+  animation: fadeInUp 0.65s 0.36s ease both;
+}
+
+.fade-in-up-delay-4 {
+  animation: fadeInUp 0.65s 0.5s ease both;
+}
