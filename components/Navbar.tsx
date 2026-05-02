@@ -56,6 +56,7 @@ export default function Navbar() {
           onClick={() => setOpen(!open)}
           className="sm:hidden p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-300"
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           <span className="block w-5 h-0.5 bg-white mb-1" />
           <span className="block w-5 h-0.5 bg-white mb-1" />

@@ -24,24 +24,26 @@ body {
   }
 }
 
-.fade-in-up {
-  animation: fadeInUp 0.65s ease both;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in-up {
+    animation: fadeInUp 0.65s ease both;
+  }
 
-.fade-in-up-delay-1 {
-  animation: fadeInUp 0.65s 0.1s ease both;
-}
+  .fade-in-up-delay-1 {
+    animation: fadeInUp 0.65s 0.1s ease both;
+  }
 
-.fade-in-up-delay-2 {
-  animation: fadeInUp 0.65s 0.22s ease both;
-}
+  .fade-in-up-delay-2 {
+    animation: fadeInUp 0.65s 0.22s ease both;
+  }
 
-.fade-in-up-delay-3 {
-  animation: fadeInUp 0.65s 0.36s ease both;
-}
+  .fade-in-up-delay-3 {
+    animation: fadeInUp 0.65s 0.36s ease both;
+  }
 
-.fade-in-up-delay-4 {
-  animation: fadeInUp 0.65s 0.5s ease both;
+  .fade-in-up-delay-4 {
+    animation: fadeInUp 0.65s 0.5s ease both;
+  }
 }
 
 @keyframes badgePop {
@@ -49,8 +51,11 @@ body {
   65%  { transform: scale(1.08) rotate(1deg); }
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
-.badge-pop {
-  animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both;
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge-pop {
+    animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both;
+  }
 }
 
 @keyframes bounceIn {
@@ -58,6 +63,9 @@ body {
   60%  { transform: translateY(4px); }
   100% { transform: translateY(0); opacity: 1; }
 }
-.bounce-in {
-  animation: bounceIn 0.55s ease 0.1s both;
+
+@media (prefers-reduced-motion: no-preference) {
+  .bounce-in {
+    animation: bounceIn 0.55s ease 0.1s both;
+  }
 }

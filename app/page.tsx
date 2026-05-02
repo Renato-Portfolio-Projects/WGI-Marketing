@@ -27,7 +27,7 @@ export default function HomePage() {
           </div>
 
           <h1 className="fade-in-up text-4xl sm:text-5xl font-bold leading-tight mb-3">
-            Marketing that understands your business
+            Meta advertising for Ottawa small businesses
           </h1>
           <p className="fade-in-up-delay-1 font-script text-4xl sm:text-5xl text-blue-200 mb-10">
             Because We Get It

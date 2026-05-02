@@ -185,6 +185,14 @@ risk_level: low
 summary: Section colors — Team changed bg-gradient dark → bg-white (Free Audit dark / Team white / Final CTA dark now alternates). Team section on white: Renato card uses bg-brand-light + border-l-4, headshot placeholder added (full-width area with person icon + "Headshot Coming Soon"), bio text retained, Dean card uses bg-white + gray border. Dean photo w-24 → w-[120px], "(Beanzers)" brackets added, faded bg photos removed. ServicesCarousel details panel removed — carousel shows title + 1-sentence only. ServicesAccordion "Included" callout redesigned as dark brand-deep banner with check icon + bounce-in animation. Final CTA padding py-20 → py-12. Free section: badge-pop animated pill badge added. globals.css: badge-pop + bounce-in @keyframes added.
 
 [LOG ENTRY]
+timestamp: 2026-05-02
+action: Accessibility, SEO, and copy fixes — 6 targeted improvements
+files_affected: app/globals.css, components/Navbar.tsx, app/layout.tsx, app/page.tsx, app/contact/page.tsx (rewritten), app/contact/ContactForm.tsx (new)
+reason: Post-review pass on accessibility gaps, missing SEO signals, and a generic H1. No design changes — all technical or copy.
+risk_level: low
+summary: (1) prefers-reduced-motion — all animation classes (fade-in-up variants, badge-pop, bounce-in) wrapped in @media (prefers-reduced-motion: no-preference) so they don't fire for users with motion sensitivity. (2) aria-expanded — added to hamburger button in Navbar.tsx so screen readers report open/closed state. (3) LocalBusiness JSON-LD schema — ProfessionalService structured data added to root layout via dangerouslySetInnerHTML script tag; includes name, description, url, areaServed (Ottawa), address, founder, and knowsAbout fields. (4) Twitter card — changed from "summary" to "summary_large_image" in layout.tsx metadata; ready for when og:image is designed. (5) Contact page metadata — contact/page.tsx refactored into a server component that exports metadata (title + description); form logic extracted into app/contact/ContactForm.tsx as a client component. Behaviour unchanged. (6) H1 copy — "Marketing that understands your business" replaced with "Meta advertising for Ottawa small businesses" — specific, searchable, local. Zero TypeScript errors.
+
+[LOG ENTRY]
 timestamp: 2026-05-01
 action: Google reCAPTCHA v2 checkbox added to contact form
 files_affected: app/layout.tsx, app/contact/page.tsx
