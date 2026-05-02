@@ -9,6 +9,17 @@ import {
   type InquiryType,
 } from "@/lib/contactValidation";
 
+declare global {
+  interface Window {
+    grecaptcha?: {
+      getResponse: () => string;
+      reset: () => void;
+    };
+  }
+}
+
+const RECAPTCHA_SITE_KEY = "6Lep2tQsAAAAAE2igRvQE9esp8n6dSAjq3ogYgDq";
+
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
@@ -47,6 +58,10 @@ export default function ContactPage() {
       errors.inquiry_type = "Please select an inquiry type.";
     }
 
+    if (!window.grecaptcha?.getResponse()) {
+      errors.captcha = "Please confirm you are not a robot.";
+    }
+
     return errors;
   }
 
@@ -77,6 +92,7 @@ export default function ContactPage() {
 
       if (res.ok) {
         setSubmitted(true);
+        window.grecaptcha?.reset();
       } else {
         setError(true);
       }
@@ -221,6 +237,14 @@ export default function ContactPage() {
                 />
                 {fieldErrors.message && (
                   <p className="text-red-500 text-xs mt-1">{fieldErrors.message}</p>
+                )}
+              </div>
+
+              {/* reCAPTCHA */}
+              <div>
+                <div className="g-recaptcha" data-sitekey={RECAPTCHA_SITE_KEY} />
+                {fieldErrors.captcha && (
+                  <p className="text-red-500 text-xs mt-1">{fieldErrors.captcha}</p>
                 )}
               </div>
 

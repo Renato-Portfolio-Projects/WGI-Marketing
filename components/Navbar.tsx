@@ -10,18 +10,29 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
+function BrandDots() {
+  return (
+    <div className="flex items-center gap-1.5">
+      <div className="w-2 h-2 bg-brand-light rounded-full" />
+      <div className="w-2 h-2 bg-brand-mid rounded-full" />
+      <div className="w-2 h-2 bg-brand-light rounded-full" />
+    </div>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="bg-brand-deep text-white shadow-md">
-      <nav className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-brand-deep text-white shadow-md border-b border-white/10">
+      <nav className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
         <Link
           href="/"
-          className="text-xl font-bold tracking-tight hover:opacity-90 transition-opacity"
+          className="flex items-center gap-3 hover:opacity-90 transition-opacity"
         >
-          WGI Marketing
+          <BrandDots />
+          <span className="text-xl font-semibold tracking-wide">WGI Marketing</span>
         </Link>
 
         {/* Desktop nav */}
@@ -54,7 +65,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <ul className="sm:hidden px-6 pb-4 flex flex-col gap-4 text-sm font-medium border-t border-blue-800">
+        <ul className="sm:hidden px-6 pb-4 flex flex-col gap-4 text-sm font-medium border-t border-white/10">
           {links.map(({ href, label }) => (
             <li key={href} className="pt-2">
               <Link

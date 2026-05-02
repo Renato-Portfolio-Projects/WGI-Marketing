@@ -53,7 +53,7 @@ No additional pages without approval.
 
 ### 5. Styling Rules
 
-- Use Tailwind CSS only
+- Use Tailwind CSS as much as you can (Custom CSS can be used upon Claude request and user override)
 - Avoid custom CSS files unless absolutely necessary
 - Avoid inline styles where possible
 
@@ -61,9 +61,9 @@ No additional pages without approval.
 
 ### 6. Animation Rules
 
-- Subtle only (fade-in, soft transitions)
+- Focus on more subtle movements only (fade-in, soft transitions, light lifting off the screen)
 - Must not distract from content
-- No excessive motion or gimmicks
+- Limit excessive motion or gimmicks
 
 ---
 

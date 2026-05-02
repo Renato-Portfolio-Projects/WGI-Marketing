@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Satisfy } from "next/font/google";
+import { Inter, DM_Serif_Display } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,10 +10,10 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const satisfy = Satisfy({
+const dmSerifDisplay = DM_Serif_Display({
   subsets: ["latin"],
   variable: "--font-dancing",
-  weight: ["400"],
+  weight: "400",
 });
 
 // TODO: update siteUrl to your real domain before deployment
@@ -44,11 +45,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${satisfy.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} ${dmSerifDisplay.variable} h-full`}>
       <body className="min-h-full flex flex-col antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Script src="https://www.google.com/recaptcha/api.js" strategy="lazyOnload" />
       </body>
     </html>
   );

@@ -6,7 +6,9 @@
       "Bash(Format-Table -AutoSize)",
       "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias=\"@/*\" --yes)",
       "Bash(npx create-next-app@latest wgi-marketing --typescript --tailwind --eslint --app --no-src-dir --import-alias=\"@/*\" --yes)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(gh auth *)",
+      "Bash(npx tsc *)"
     ]
   }
 }
