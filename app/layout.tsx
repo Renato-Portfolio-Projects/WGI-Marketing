@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, DM_Serif_Display } from "next/font/google";
-import Script from "next/script";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AOSInit from "@/components/AOSInit";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
 
-const dmSerifDisplay = DM_Serif_Display({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-dancing",
-  weight: "400",
+  variable: "--font-playfair",
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
 });
 
 // TODO: update siteUrl to your real domain before deployment
@@ -58,10 +59,6 @@ const localBusinessSchema = {
     addressRegion: "ON",
     addressCountry: "CA",
   },
-  founder: {
-    "@type": "Person",
-    name: "Renato Perocchio",
-  },
   knowsAbout: [
     "Meta Advertising",
     "Facebook Ads",
@@ -75,12 +72,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${dmSerifDisplay.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} ${playfairDisplay.variable} h-full`}>
+      <head>
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+      </head>
       <body className="min-h-full flex flex-col antialiased">
+        <AOSInit />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
-        <Script src="https://www.google.com/recaptcha/api.js" strategy="lazyOnload" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
